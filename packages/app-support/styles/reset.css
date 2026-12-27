@@ -1,5 +1,5 @@
 /**
- * The same starting point in every browser: no default margins, borders, or control styles.
+ * Only the resets that the apps, or the code people run in them, rely on.
  *
  * Based on the preflight of Tailwind CSS (MIT License, Copyright (c) Tailwind Labs, Inc.)
  */
@@ -20,22 +20,16 @@ html,
   -webkit-text-size-adjust: 100%;
   tab-size: 4;
   font-family: system-ui, Helvetica, Arial, sans-serif;
-  -webkit-tap-highlight-color: transparent;
 }
 
+/* nvp.ui sets this too, but its styles load after the app shell shows. */
 body {
   margin: 0;
-  line-height: inherit;
 }
 
 hr {
-  height: 0;
   color: inherit;
   border-top-width: 1px;
-}
-
-abbr:where([title]) {
-  text-decoration: underline dotted;
 }
 
 h1,
@@ -53,11 +47,6 @@ a {
   text-decoration: inherit;
 }
 
-b,
-strong {
-  font-weight: bolder;
-}
-
 /* Two generic families, because browsers shrink the text of a lone "monospace". */
 code,
 kbd,
@@ -67,29 +56,7 @@ pre {
   font-size: 1em;
 }
 
-small {
-  font-size: 80%;
-}
-
-sub,
-sup {
-  font-size: 75%;
-  line-height: 0;
-  position: relative;
-  vertical-align: baseline;
-}
-
-sub {
-  bottom: -0.25em;
-}
-
-sup {
-  top: -0.5em;
-}
-
 table {
-  text-indent: 0;
-  border-color: inherit;
   border-collapse: collapse;
 }
 
@@ -98,63 +65,23 @@ input,
 optgroup,
 select,
 textarea {
-  font-family: inherit;
-  font-feature-settings: inherit;
-  font-variation-settings: inherit;
-  font-size: 100%;
-  font-weight: inherit;
-  line-height: inherit;
+  font: inherit;
   letter-spacing: inherit;
   color: inherit;
   margin: 0;
   padding: 0;
 }
 
-button,
-select {
-  text-transform: none;
-}
-
-button,
-input:where([type="button"], [type="reset"], [type="submit"]) {
-  -webkit-appearance: button;
+button {
   background-color: transparent;
-  background-image: none;
 }
 
-:-moz-focusring {
-  outline: auto;
+:where(button:not(:disabled), [role="button"]) {
+  cursor: pointer;
 }
 
-:-moz-ui-invalid {
-  box-shadow: none;
-}
-
-progress {
-  vertical-align: baseline;
-}
-
-::-webkit-inner-spin-button,
-::-webkit-outer-spin-button {
-  height: auto;
-}
-
-[type="search"] {
-  -webkit-appearance: textfield;
-  outline-offset: -2px;
-}
-
-::-webkit-search-decoration {
-  -webkit-appearance: none;
-}
-
-::-webkit-file-upload-button {
-  -webkit-appearance: button;
-  font: inherit;
-}
-
-summary {
-  display: list-item;
+::placeholder {
+  color: #9ca3af;
 }
 
 blockquote,
@@ -169,58 +96,21 @@ h6,
 hr,
 figure,
 p,
-pre {
-  margin: 0;
-}
-
+pre,
 fieldset {
   margin: 0;
-  padding: 0;
 }
 
+fieldset,
 legend {
   padding: 0;
-}
-
-ol,
-ul,
-menu {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-dialog {
-  padding: 0;
-}
-
-textarea {
-  resize: vertical;
-}
-
-input::placeholder,
-textarea::placeholder {
-  opacity: 1;
-  color: #9ca3af;
-}
-
-button,
-[role="button"] {
-  cursor: pointer;
-}
-
-:disabled {
-  cursor: default;
 }
 
 img,
 svg,
 video,
 canvas,
-audio,
-iframe,
-embed,
-object {
+iframe {
   display: block;
   vertical-align: middle;
 }
@@ -229,8 +119,4 @@ img,
 video {
   max-width: 100%;
   height: auto;
-}
-
-[hidden]:where(:not([hidden="until-found"])) {
-  display: none;
 }
