@@ -1,5 +1,30 @@
 @import "@nullvoxpopuli/limber-styles/reset.css";
-@import "@nullvoxpopuli/limber-styles/prose.css";
+@import "nvp.ui/prose.css";
+
+/**
+ * The prose.css of nvp.ui 0.33.0 makes the text a bit transparent, which fades emoji too.
+ * The same color without transparency keeps them bright.
+ */
+.prose {
+  --prose-body: color-mix(
+    in oklab,
+    var(--color-text) 80%,
+    var(--color-page-background)
+  );
+  --prose-captions: color-mix(
+    in oklab,
+    var(--color-text) 70%,
+    var(--color-page-background)
+  );
+}
+
+/**
+ * The tutorial is light in every color scheme, so it keeps the light colors of nvp.ui.
+ */
+body {
+  --color-page-background: #eee;
+  --color-text: #121212;
+}
 
 html,
 body {
